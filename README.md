@@ -5,7 +5,7 @@
 Filiz, yeni başlayanlar için kolay bakımlı ev bitkileri sunan bir marka ve Supabase destekli tek sayfalık web deneyimi. Tasarım Google Stitch ile üretildi; katalog, yorumlar ve formlar canlı bir Supabase (PostgreSQL) veritabanına bağlı.
 
 <p>
-  <img src="public/logo.svg" alt="Filiz logo" width="180">
+  <img src="public/logo.png" alt="Filiz logo" width="220">
 </p>
 
 ![Filiz Stitch tasarımı](design/stitch/filiz_i_lk_bitkinle_ba_la/screen.png)
@@ -41,7 +41,7 @@ Filiz, yeni başlayanlar için kolay bakımlı ev bitkileri sunan bir marka ve S
 
 - **Renkler:** Warm Cream `#FAF7F0`, Deep Forest Green `#1F3D2B`, Terracotta `#D96C47`, Soft Sage `#DCE5D5`
 - **Tipografi:** Fraunces (başlıklar), Manrope (gövde)
-- **Logo:** `public/logo.svg` (yatay), `public/logo-mark.svg` (işaret), `public/favicon.svg`
+- **Logo:** `public/logo.png` (yatay PNG — sitede `<img>` olarak kullanılır), `public/logo.svg` (vektör), `public/logo-mark.png` / `public/logo-mark.svg` (işaret), `public/favicon.svg`
 - **Tasarım sistemi:** [`design/stitch/filiz_design_system.md`](design/stitch/filiz_design_system.md)
 
 ## Veritabanı
