@@ -1,0 +1,739 @@
+<!DOCTYPE html><html lang="tr" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filiz — İlk bitkinle başla, yeşili evine taşı</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1F3D2B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#2F4D3A',
+        'primary-container': '#DCE5D5',
+        'on-primary-container': '#161E14',
+        'terracotta': '#D96C47',
+        'on-terracotta': '#1C1C18',
+        'terracotta-soft': '#FFEDE8',
+        'on-terracotta-soft': '#390B00',
+        'soft-sage': '#DCE5D5',
+        'on-soft-sage': '#1F3D2B',
+        'surface': '#FAF7F0',
+        'on-surface': '#1C1C18',
+        'on-surface-variant': '#474742',
+        'surface-container-low': '#F3F0EA',
+        'surface-container': '#FFFFFF',
+        'surface-container-high': '#E5E2DB',
+        'outline': '#787772',
+        'outline-variant': '#E5E2DB',
+        'success': '#2F4D3A',
+        'on-success': '#FFFFFF',
+        'warning': '#9F4120',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '88px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.6px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'card-hover': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image:
+        radial-gradient(rgba(31, 61, 43, 0.025) 1px, transparent 0),
+        radial-gradient(rgba(217, 108, 71, 0.02) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-soft-sage selection:text-primary">
+  <div class="min-h-[1024px] flex flex-col paper-grain" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface">
+      <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-gutter-lg px-gutter-lg py-gutter-md lg:px-page-margin">
+        <a href="#" class="inline-flex items-center gap-2.5 text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm">
+          <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" class="fill-soft-sage"></circle>
+            <path d="M16 24V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M16 16C16 11.5 19.5 8.5 23.5 9C23.5 13 20.5 16 16 16Z" fill="currentColor"></path>
+            <path d="M16 18C16 14 12.5 11.5 8.5 12C8.5 15.5 11.5 18 16 18Z" class="fill-terracotta"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Filiz</span>
+        </a>
+
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#bitkiler" class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:text-primary">
+            <span data-design-text-token="label-md">Bitkiler</span>
+          </a>
+          <a href="#bana-uygun-bitki" class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:text-primary">
+            <span data-design-text-token="label-md">Bana Uygun Bitki</span>
+          </a>
+          <a href="#bakim" class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:text-primary">
+            <span data-design-text-token="label-md">Bakım</span>
+          </a>
+          <a href="#yorumlar" class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:text-primary">
+            <span data-design-text-token="label-md">Yorumlar</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#sahiplen" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Bitki Seç</span>
+          </a>
+
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Menüyü aç" aria-expanded="false" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-primary transition-colors duration-state-change hover:bg-soft-sage/50">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-md">
+        <nav aria-label="Mobil menü" class="flex flex-col gap-gutter-md">
+          <a href="#bitkiler" class="font-label text-label-lg text-on-surface hover:text-primary">Bitkiler</a>
+          <a href="#bana-uygun-bitki" class="font-label text-label-lg text-on-surface hover:text-primary">Bana Uygun Bitki</a>
+          <a href="#bakim" class="font-label text-label-lg text-on-surface hover:text-primary">Bakım</a>
+          <a href="#yorumlar" class="font-label text-label-lg text-on-surface hover:text-primary">Yorumlar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. Hero Section -->
+      <section class="mx-auto max-w-[1280px] px-gutter-lg pt-12 pb-14 lg:px-page-margin lg:pt-16 lg:pb-20">
+        <div class="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12 lg:gap-12">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
+              İlk bitkinle başla, yeşili evine taşı.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              Kolay bakımlı bitkiler, sade rehberler ve kapına kadar teslim.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+              <a href="#bitkiler" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Koleksiyonu Keşfet</span>
+              </a>
+
+              <a href="#bana-uygun-bitki" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-surface-container px-7 py-3.5 text-primary transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-soft-sage/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Hangi bitki bana uygun?</span>
+              </a>
+            </div>
+
+            <!-- Trust Row -->
+            <ul class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-2" aria-label="Filiz güvenceleri">
+              <li class="inline-flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">eco</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Kolay bakım</span>
+              </li>
+              <li class="inline-flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-terracotta" aria-hidden="true">pets</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Evcil dostu seçenekler</span>
+              </li>
+              <li class="inline-flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">local_florist</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">3 adımda sahiplenme</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Photo -->
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container p-2 shadow-sm">
+              <img src="images/image_1.png" alt="Güneş alan ahşap rafta pişmiş toprak saksılarda Monstera ve Pothos bitkileri" class="aspect-[4/3] w-full rounded-md object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Stats Strip -->
+      <section aria-label="Filiz istatistikleri" class="border-y border-outline-variant bg-surface-container-low/70">
+        <div class="mx-auto max-w-[1280px] px-gutter-lg py-gutter-xl lg:px-page-margin">
+          <div class="grid grid-cols-2 gap-gutter-lg lg:grid-cols-4 lg:gap-gutter-xl">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">12</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">bitki türü</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">4.8/5</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">aile puanı</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">1.240</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">sahiplenilen bitki</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">48 saat</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">içinde kargo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Catalog Section -->
+      <section id="bitkiler" class="mx-auto max-w-[1280px] px-gutter-lg py-16 lg:px-page-margin lg:py-section">
+        <div class="flex flex-col gap-gutter-lg md:flex-row md:items-end md:justify-between mb-10">
+          <div class="flex flex-col gap-2">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Evine uygun bir dost
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+              Yeni başlayanlar için seçilmiş, dayanıklı ve ev ortamına çabuk alışan bitkiler.
+            </p>
+          </div>
+
+          <!-- Filter Chips -->
+          <div id="catalog-filters" role="group" aria-label="Bitki filtreleri" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip rounded-full bg-primary px-4 py-2 font-label text-label-md text-on-primary transition-colors duration-state-change">Tümü</button>
+            <button type="button" data-filter="kolay" aria-pressed="false" class="filter-chip rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Kolay</button>
+            <button type="button" data-filter="orta" aria-pressed="false" class="filter-chip rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Orta</button>
+            <button type="button" data-filter="evcil-dostu" aria-pressed="false" class="filter-chip rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Evcil dostu</button>
+            <button type="button" data-filter="az-isik" aria-pressed="false" class="filter-chip rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Az ışık</button>
+          </div>
+        </div>
+
+        <!-- 6 Plant Cards Grid -->
+        <div id="plant-grid" class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3 items-stretch">
+
+          <!-- 1. Monstera Deliciosa -->
+          <article data-plant-card data-tags="kolay" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex h-full flex-col rounded-lg border border-outline-variant bg-surface-container p-gutter-md shadow-sm transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md">
+            <div class="aspect-square w-full overflow-hidden rounded bg-surface-container-low mb-gutter-md">
+              <img src="images/image_2.png" alt="Terakota saksıda Monstera Deliciosa bitkisi" class="h-full w-full object-cover transition-transform duration-card-hover group-hover:scale-[1.03]">
+            </div>
+            <header class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Monstera Deliciosa</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic">Monstera deliciosa</p>
+              </div>
+              <span data-component-id="badge-status-easy" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex shrink-0 items-center rounded-full bg-soft-sage px-3 py-1 text-on-soft-sage">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Kolay</span>
+              </span>
+            </header>
+            <footer class="mt-auto pt-3 flex items-center justify-between border-t border-outline-variant/60">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₺649</span>
+              <a href="#sahiplen" data-select-plant="Monstera Deliciosa" class="inline-flex items-center gap-1 text-primary transition-colors duration-state-change hover:text-terracotta">
+                <span data-design-text-token="label-md" class="font-label text-label-md">İncele</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 2. Barış Çiçeği -->
+          <article data-plant-card data-tags="kolay az-isik" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex h-full flex-col rounded-lg border border-outline-variant bg-surface-container p-gutter-md shadow-sm transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md">
+            <div class="aspect-square w-full overflow-hidden rounded bg-surface-container-low mb-gutter-md">
+              <img src="images/image_3.png" alt="Krem seramik saksıda beyaz çiçekli Barış Çiçeği" class="h-full w-full object-cover transition-transform duration-card-hover group-hover:scale-[1.03]">
+            </div>
+            <header class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Barış Çiçeği</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic">Spathiphyllum</p>
+              </div>
+              <span data-component-id="badge-status-easy" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex shrink-0 items-center rounded-full bg-soft-sage px-3 py-1 text-on-soft-sage">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Kolay</span>
+              </span>
+            </header>
+            <footer class="mt-auto pt-3 flex items-center justify-between border-t border-outline-variant/60">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₺389</span>
+              <a href="#sahiplen" data-select-plant="Barış Çiçeği" class="inline-flex items-center gap-1 text-primary transition-colors duration-state-change hover:text-terracotta">
+                <span data-design-text-token="label-md" class="font-label text-label-md">İncele</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 3. Paşa Kılıcı -->
+          <article data-plant-card data-tags="kolay az-isik" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex h-full flex-col rounded-lg border border-outline-variant bg-surface-container p-gutter-md shadow-sm transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md">
+            <div class="aspect-square w-full overflow-hidden rounded bg-surface-container-low mb-gutter-md">
+              <img src="images/image_4.png" alt="Terakota saksıda dik yapraklı Paşa Kılıcı bitkisi" class="h-full w-full object-cover transition-transform duration-card-hover group-hover:scale-[1.03]">
+            </div>
+            <header class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Paşa Kılıcı</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic">Sansevieria trifasciata</p>
+              </div>
+              <span data-component-id="badge-status-easy" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex shrink-0 items-center rounded-full bg-soft-sage px-3 py-1 text-on-soft-sage">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Çok kolay</span>
+              </span>
+            </header>
+            <footer class="mt-auto pt-3 flex items-center justify-between border-t border-outline-variant/60">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₺329</span>
+              <a href="#sahiplen" data-select-plant="Paşa Kılıcı" class="inline-flex items-center gap-1 text-primary transition-colors duration-state-change hover:text-terracotta">
+                <span data-design-text-token="label-md" class="font-label text-label-md">İncele</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 4. Kurdele Çiçeği -->
+          <article data-plant-card data-tags="kolay evcil-dostu az-isik" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex h-full flex-col rounded-lg border border-outline-variant bg-surface-container p-gutter-md shadow-sm transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md">
+            <div class="aspect-square w-full overflow-hidden rounded bg-surface-container-low mb-gutter-md">
+              <img src="images/image_5.png" alt="Taş saksıda çizgili yapraklı Kurdele Çiçeği" class="h-full w-full object-cover transition-transform duration-card-hover group-hover:scale-[1.03]">
+            </div>
+            <header class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Kurdele Çiçeği</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic">Chlorophytum comosum</p>
+              </div>
+              <span data-component-id="badge-status-easy" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex shrink-0 items-center rounded-full bg-soft-sage px-3 py-1 text-on-soft-sage">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Kolay</span>
+              </span>
+            </header>
+            <footer class="mt-auto pt-3 flex items-center justify-between border-t border-outline-variant/60">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₺349</span>
+              <a href="#sahiplen" data-select-plant="Kurdele Çiçeği" class="inline-flex items-center gap-1 text-primary transition-colors duration-state-change hover:text-terracotta">
+                <span data-design-text-token="label-md" class="font-label text-label-md">İncele</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 5. Difenbahya -->
+          <article data-plant-card data-tags="orta az-isik" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex h-full flex-col rounded-lg border border-outline-variant bg-surface-container p-gutter-md shadow-sm transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md">
+            <div class="aspect-square w-full overflow-hidden rounded bg-surface-container-low mb-gutter-md">
+              <img src="images/image_6.png" alt="Kil saksıda geniş yapraklı Difenbahya bitkisi" class="h-full w-full object-cover transition-transform duration-card-hover group-hover:scale-[1.03]">
+            </div>
+            <header class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Difenbahya</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic">Dieffenbachia seguine</p>
+              </div>
+              <span data-component-id="badge-status-moderate" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex shrink-0 items-center rounded-full bg-terracotta-soft px-3 py-1 text-on-terracotta-soft">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Orta</span>
+              </span>
+            </header>
+            <footer class="mt-auto pt-3 flex items-center justify-between border-t border-outline-variant/60">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₺429</span>
+              <a href="#sahiplen" data-select-plant="Difenbahya" class="inline-flex items-center gap-1 text-primary transition-colors duration-state-change hover:text-terracotta">
+                <span data-design-text-token="label-md" class="font-label text-label-md">İncele</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- 6. Sukulent Üçlüsü -->
+          <article data-plant-card data-tags="kolay evcil-dostu" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="group flex h-full flex-col rounded-lg border border-outline-variant bg-surface-container p-gutter-md shadow-sm transition-transform duration-card-hover ease-card-hover hover:-translate-y-0.5 hover:shadow-md">
+            <div class="aspect-square w-full overflow-hidden rounded bg-surface-container-low mb-gutter-md">
+              <img src="images/image_7.png" alt="Meşe tepside üç mini terakota saksılı sukulent" class="h-full w-full object-cover transition-transform duration-card-hover group-hover:scale-[1.03]">
+            </div>
+            <header class="flex items-start justify-between gap-2 mb-3">
+              <div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-primary">Sukulent Üçlüsü</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant italic">Echeveria &amp; Haworthia</p>
+              </div>
+              <span data-component-id="badge-status-easy" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex shrink-0 items-center rounded-full bg-soft-sage px-3 py-1 text-on-soft-sage">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Kolay</span>
+              </span>
+            </header>
+            <footer class="mt-auto pt-3 flex items-center justify-between border-t border-outline-variant/60">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">₺249</span>
+              <a href="#sahiplen" data-select-plant="Sukulent Üçlüsü" class="inline-flex items-center gap-1 text-primary transition-colors duration-state-change hover:text-terracotta">
+                <span data-design-text-token="label-md" class="font-label text-label-md">İncele</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5. Quiz Teaser Section -->
+      <section id="bana-uygun-bitki" class="mx-auto max-w-[1280px] px-gutter-lg py-6 lg:px-page-margin">
+        <div id="bakim" class="rounded-lg bg-soft-sage p-gutter-lg md:p-12 lg:p-14">
+          <div class="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
+            <!-- Left -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-soft-sage text-balance">
+                Hangi bitki sana uygun?
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-soft-sage/90 max-w-prose text-pretty">
+                3 soruda evinin ışığına ve alışkanlıklarına uygun bitkiyi bulalım.
+              </p>
+              <div class="pt-2">
+                <button id="start-quiz-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Testi Başlat</span>
+                </button>
+              </div>
+              <p id="quiz-feedback" hidden class="rounded-md bg-surface-container px-4 py-3 font-body text-body-sm text-primary shadow-sm">
+                Önerimiz: Kurdele Çiçeği — az ışıkta bile mutlu, kedi ve köpek dostu.
+              </p>
+            </div>
+
+            <!-- Right: 3 Small Steps -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container p-gutter-lg shadow-sm">
+                <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-terracotta-soft text-on-terracotta-soft">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_sunny</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary mb-1">Işık</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-balance">Penceren gün boyu ne kadar güneş alıyor?</p>
+              </div>
+
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container p-gutter-lg shadow-sm">
+                <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-soft-sage text-on-soft-sage">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary mb-1">Sulama</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-balance">Haftada kaç kez ilgilenmek sana uyar?</p>
+              </div>
+
+              <div data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container p-gutter-lg shadow-sm">
+                <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-terracotta-soft text-on-terracotta-soft">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pets</span>
+                </div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary mb-1">Evcil dostu</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-balance">Evde meraklı patili bir dostun var mı?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Adoption Form Section -->
+      <section id="sahiplen" class="mx-auto max-w-[1280px] px-gutter-lg py-16 lg:px-page-margin lg:py-section">
+        <div class="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12 lg:gap-14">
+          <!-- Left Intro -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pt-4">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Bu bitkiyi sahiplen
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Seçtiğin bitkiyi toprağıyla, nefes alan saksısıyla ve anlaşılır bakım kartıyla özenle hazırlıyoruz. Formu doldur, evine en uygun günü birlikte planlayalım.
+            </p>
+          </div>
+
+          <!-- Right Form Card -->
+          <div class="lg:col-span-7">
+            <form id="adoption-form" class="rounded-lg border border-outline-variant bg-surface-container p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Ad Soyad</span>
+                  <input type="text" name="fullName" required placeholder="Örn. Deniz Yılmaz" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary">E-posta</span>
+                  <input type="email" name="email" required inputmode="email" placeholder="ornek@eposta.com" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Şehir</span>
+                  <input type="text" name="city" required placeholder="Örn. İstanbul" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-primary">İlgilendiğin bitki</span>
+                  <select id="plant-select" name="plant" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+                    <option value="Monstera Deliciosa">Monstera Deliciosa (₺649)</option>
+                    <option value="Barış Çiçeği">Barış Çiçeği (₺389)</option>
+                    <option value="Paşa Kılıcı">Paşa Kılıcı (₺329)</option>
+                    <option value="Kurdele Çiçeği">Kurdele Çiçeği (₺349)</option>
+                    <option value="Difenbahya">Difenbahya (₺429)</option>
+                    <option value="Sukulent Üçlüsü">Sukulent Üçlüsü (₺249)</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Notun (opsiyonel)</span>
+                <textarea name="note" rows="3" placeholder="Evinin ışık durumu veya teslimatla ilgili eklemek istediklerin..." class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+              </label>
+
+              <div class="pt-2 flex flex-col items-start gap-2">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex w-full sm:w-auto items-center justify-center rounded-full bg-primary px-8 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Talebi Gönder</span>
+                </button>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                  24 saat içinde dönüş yapıyoruz.
+                </p>
+              </div>
+
+              <div id="form-success" hidden role="status" class="rounded-md bg-soft-sage px-4 py-3 font-body text-body-md text-on-soft-sage">
+                Talebin bize ulaştı! En kısa sürede e-posta adresin üzerinden seninle iletişime geçeceğiz.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Reviews Section -->
+      <section id="yorumlar" class="mx-auto max-w-[1280px] px-gutter-lg pb-16 lg:px-page-margin lg:pb-section">
+        <div class="mb-10">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+            Filiz ailesi ne diyor?
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-lg md:grid-cols-3 items-stretch">
+          <!-- Review 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex h-full flex-col justify-between rounded-lg border border-outline-variant bg-surface-container p-gutter-lg shadow-sm">
+            <div>
+              <div class="mb-4 flex items-center gap-0.5 text-terracotta" aria-label="5 üzerinden 5 yıldız">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty mb-6">
+                &#34;Daha önce her bitkiyi kuruturdum. Paşa Kılıcı ile gelen tek sayfalık bakım kartı o kadar netti ki üç aydır yeni filiz bile verdi.&#34;
+              </p>
+            </div>
+            <footer class="border-t border-outline-variant/60 pt-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Zeynep / İstanbul</span>
+            </footer>
+          </article>
+
+          <!-- Review 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex h-full flex-col justify-between rounded-lg border border-outline-variant bg-surface-container p-gutter-lg shadow-sm">
+            <div>
+              <div class="mb-4 flex items-center gap-0.5 text-terracotta" aria-label="5 üzerinden 5 yıldız">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty mb-6">
+                &#34;Kedim olduğu için hep çekiniyordum. Kurdele Çiçeği sapasağlam paketlenmiş şekilde geldi, salonun havası bir anda değişti.&#34;
+              </p>
+            </div>
+            <footer class="border-t border-outline-variant/60 pt-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Mert / İzmir</span>
+            </footer>
+          </article>
+
+          <!-- Review 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex h-full flex-col justify-between rounded-lg border border-outline-variant bg-surface-container p-gutter-lg shadow-sm">
+            <div>
+              <div class="mb-4 flex items-center gap-0.5 text-terracotta" aria-label="5 üzerinden 5 yıldız">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty mb-6">
+                &#34;Monstera Deliciosa ertesi gün kapımdaydı. Toprağı dökülmemiş, yaprakları tertemizdi. İlk ev bitkim için en doğru başlangıç oldu.&#34;
+              </p>
+            </div>
+            <footer class="border-t border-outline-variant/60 pt-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Elif / Ankara</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="mx-auto max-w-[1280px] px-gutter-lg py-12 lg:px-page-margin">
+        <div class="grid grid-cols-1 gap-gutter-xl md:grid-cols-12 pb-10 border-b border-outline-variant">
+          <div class="md:col-span-5 flex flex-col gap-3">
+            <a href="#" class="inline-flex items-center gap-2.5 text-primary w-fit">
+              <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="16" r="15" class="fill-soft-sage"></circle>
+                <path d="M16 24V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M16 16C16 11.5 19.5 8.5 23.5 9C23.5 13 20.5 16 16 16Z" fill="currentColor"></path>
+                <path d="M16 18C16 14 12.5 11.5 8.5 12C8.5 15.5 11.5 18 16 18Z" class="fill-terracotta"></path>
+              </svg>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Filiz</span>
+            </a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs">
+              Yeni başlayanlar için yeşil bir başlangıç.
+            </p>
+          </div>
+
+          <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
+            <div class="flex flex-col gap-2.5">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-primary">Keşfet</h3>
+              <a href="#bitkiler" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Bitkiler</a>
+              <a href="#bana-uygun-bitki" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Bana Uygun Bitki</a>
+              <a href="#yorumlar" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Yorumlar</a>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-primary">Yardım</h3>
+              <a href="#bakim" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Bakım Rehberi</a>
+              <a href="#sahiplen" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Kargo ve Paketleme</a>
+              <a href="#sahiplen" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Evcil Dostu Bitkiler</a>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h3 data-design-text-token="label-md" class="font-label text-label-md text-primary">İletişim</h3>
+              <a href="mailto:merhaba@filiz.co" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">merhaba@filiz.co</a>
+              <span class="font-body text-body-sm text-on-surface-variant">Moda, Kadıköy / İstanbul</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            © 2026 Filiz. Sevgiyle büyütüldü.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Catalog filter chips
+      var filterButtons = document.querySelectorAll('.filter-chip');
+      var plantCards = document.querySelectorAll('[data-plant-card]');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) {
+              b.classList.remove('border', 'border-outline-variant', 'bg-surface-container', 'text-on-surface-variant');
+              b.classList.add('bg-primary', 'text-on-primary');
+            } else {
+              b.classList.remove('bg-primary', 'text-on-primary');
+              b.classList.add('border', 'border-outline-variant', 'bg-surface-container', 'text-on-surface-variant');
+            }
+          });
+
+          plantCards.forEach(function (card) {
+            var tags = (card.getAttribute('data-tags') || '').split(' ');
+            if (filter === 'all' || tags.indexOf(filter) !== -1) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Pre-select plant in adoption form when clicking "İncele"
+      var plantSelect = document.getElementById('plant-select');
+      document.querySelectorAll('[data-select-plant]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          var plantName = link.getAttribute('data-select-plant');
+          if (plantSelect && plantName) {
+            plantSelect.value = plantName;
+          }
+        });
+      });
+
+      // Quiz teaser interaction
+      var quizBtn = document.getElementById('start-quiz-btn');
+      var quizFeedback = document.getElementById('quiz-feedback');
+      if (quizBtn && quizFeedback) {
+        quizBtn.addEventListener('click', function () {
+          quizFeedback.removeAttribute('hidden');
+        });
+      }
+
+      // Adoption form submission feedback
+      var form = document.getElementById('adoption-form');
+      var formSuccess = document.getElementById('form-success');
+      if (form && formSuccess) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          formSuccess.removeAttribute('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

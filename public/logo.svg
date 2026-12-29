@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 56" fill="none" role="img" aria-label="Filiz">
+  <circle cx="28" cy="28" r="26" fill="#DCE5D5"/>
+  <path d="M28 44V25" stroke="#1F3D2B" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M28 28.5C28 20.5 34 15 41.5 16C41.5 23 36 28.5 28 28.5Z" fill="#1F3D2B"/>
+  <path d="M28 33C28 26 22 21.5 15 22.5C15 28.5 20 33 28 33Z" fill="#D96C47"/>
+  <text x="66" y="38" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="34" font-weight="500" letter-spacing="-0.6" fill="#1F3D2B">Filiz</text>
+</svg>
