@@ -156,8 +156,8 @@ function closeDialog(dialog) {
     dialog.close();
   } else {
     dialog.removeAttribute('open');
-    syncScrollLock();
   }
+  syncScrollLock();
 }
 
 function syncScrollLock() {
