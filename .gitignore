@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+
+# local environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# supabase local state
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+
+# logs & editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

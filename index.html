@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filiz — İlk bitkinle başla, yeşili evine taşı</title>
+  <meta name="description" content="Filiz, yeni başlayanlar için kolay bakımlı ev bitkileri sunar. 3 soruda sana uygun bitkiyi bul, kapına kadar teslim al.">
+  <meta name="theme-color" content="#1F3D2B">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://muhammedsec.github.io/filiz/">
+  <meta property="og:title" content="Filiz — İlk bitkinle başla, yeşili evine taşı">
+  <meta property="og:description" content="Kolay bakımlı bitkiler, sade rehberler ve kapına kadar teslim.">
+  <meta property="og:image" content="https://muhammedsec.github.io/filiz/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <script type="module" crossorigin src="./assets/index-CyVkm-B8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CemdYehp.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-soft-sage selection:text-primary">
+  <div class="min-h-screen flex flex-col paper-grain">
+
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-outline-variant bg-surface/95">
+      <div class="mx-auto flex max-w-[1280px] items-center justify-between gap-gutter-lg px-gutter-lg py-gutter-md lg:px-page-margin">
+        <a href="#top" class="inline-flex items-center gap-2.5 text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm" aria-label="Filiz ana sayfa">
+          <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" class="fill-soft-sage"></circle>
+            <path d="M16 24V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M16 16C16 11.5 19.5 8.5 23.5 9C23.5 13 20.5 16 16 16Z" fill="currentColor"></path>
+            <path d="M16 18C16 14 12.5 11.5 8.5 12C8.5 15.5 11.5 18 16 18Z" class="fill-terracotta"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-primary">Filiz</span>
+        </a>
+
+        <nav aria-label="Ana menü" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#bitkiler" class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:text-primary">Bitkiler</a>
+          <a href="#bana-uygun-bitki" class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:text-primary">Bana Uygun Bitki</a>
+          <a href="#bakim" class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:text-primary">Bakım</a>
+          <a href="#yorumlar" class="font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:text-primary">Yorumlar</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#bitkiler" class="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="font-label text-label-md">Bitki Seç</span>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline-variant bg-surface-container text-primary transition-colors duration-state-change hover:bg-soft-sage/50">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-outline-variant bg-surface px-gutter-lg py-gutter-md">
+        <nav aria-label="Mobil menü" class="flex flex-col gap-gutter-md">
+          <a href="#bitkiler" class="font-label text-label-lg text-on-surface hover:text-primary">Bitkiler</a>
+          <a href="#bana-uygun-bitki" class="font-label text-label-lg text-on-surface hover:text-primary">Bana Uygun Bitki</a>
+          <a href="#bakim" class="font-label text-label-lg text-on-surface hover:text-primary">Bakım</a>
+          <a href="#yorumlar" class="font-label text-label-lg text-on-surface hover:text-primary">Yorumlar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Hero Section -->
+      <section class="mx-auto max-w-[1280px] px-gutter-lg pt-12 pb-14 lg:px-page-margin lg:pt-16 lg:pb-20">
+        <div class="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12 lg:gap-12">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <span class="inline-flex items-center gap-2 rounded-full bg-soft-sage px-3.5 py-1.5 font-label text-label-sm text-on-soft-sage">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">eco</span>
+              Yeni başlayanlar için yeşil bir başlangıç
+            </span>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-primary text-balance">
+              İlk bitkinle başla, yeşili evine taşı.
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              Kolay bakımlı bitkiler, sade rehberler ve kapına kadar teslim.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-1">
+              <a href="#bitkiler" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="font-label text-label-lg">Koleksiyonu Keşfet</span>
+              </a>
+
+              <a href="#bana-uygun-bitki" class="inline-flex items-center justify-center gap-2 rounded-full border border-primary/25 bg-surface-container px-7 py-3.5 text-primary transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-soft-sage/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span class="font-label text-label-lg">Hangi bitki bana uygun?</span>
+              </a>
+            </div>
+
+            <!-- Trust Row -->
+            <ul class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-2" aria-label="Filiz güvenceleri">
+              <li class="inline-flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">eco</span>
+                <span class="font-label text-label-md">Kolay bakım</span>
+              </li>
+              <li class="inline-flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-terracotta" aria-hidden="true">pets</span>
+                <span class="font-label text-label-md">Evcil dostu seçenekler</span>
+              </li>
+              <li class="inline-flex items-center gap-2 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">local_florist</span>
+                <span class="font-label text-label-md">3 adımda sahiplenme</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Photo -->
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container p-2 shadow-sm">
+              <img src="./images/hero.webp" width="1200" height="896" fetchpriority="high" alt="Güneş alan ahşap rafta pişmiş toprak saksılarda Monstera ve Pothos bitkileri" class="aspect-[4/3] w-full rounded-md object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Stats Strip -->
+      <section aria-label="Filiz istatistikleri" class="border-y border-outline-variant bg-surface-container-low/70">
+        <div class="mx-auto max-w-[1280px] px-gutter-lg py-gutter-xl lg:px-page-margin">
+          <div class="grid grid-cols-2 gap-gutter-lg lg:grid-cols-4 lg:gap-gutter-xl">
+            <div class="flex flex-col gap-1">
+              <span id="stat-plants" class="font-headline text-headline-md text-primary tabular-nums">6</span>
+              <span class="font-body text-body-md text-on-surface-variant">bitki türü</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span id="stat-rating" class="font-headline text-headline-md text-primary tabular-nums">5.0/5</span>
+              <span class="font-body text-body-md text-on-surface-variant">aile puanı</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span id="stat-adoptions" class="font-headline text-headline-md text-primary tabular-nums">1.240</span>
+              <span class="font-body text-body-md text-on-surface-variant">sahiplenilen bitki</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-headline text-headline-md text-primary tabular-nums">48 saat</span>
+              <span class="font-body text-body-md text-on-surface-variant">içinde kargo</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Catalog Section -->
+      <section id="bitkiler" class="scroll-mt-24 mx-auto max-w-[1280px] px-gutter-lg py-16 lg:px-page-margin lg:py-section">
+        <div class="flex flex-col gap-gutter-lg md:flex-row md:items-end md:justify-between mb-10">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Evine uygun bir dost
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+              Yeni başlayanlar için seçilmiş, dayanıklı ve ev ortamına çabuk alışan bitkiler.
+            </p>
+          </div>
+
+          <!-- Filter Chips -->
+          <div id="catalog-filters" role="group" aria-label="Bitki filtreleri" class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-chip rounded-full bg-primary px-4 py-2 font-label text-label-md text-on-primary transition-colors duration-state-change">Tümü</button>
+            <button type="button" data-filter="kolay" aria-pressed="false" class="filter-chip rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Kolay</button>
+            <button type="button" data-filter="orta" aria-pressed="false" class="filter-chip rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Orta</button>
+            <button type="button" data-filter="evcil-dostu" aria-pressed="false" class="filter-chip rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Evcil dostu</button>
+            <button type="button" data-filter="az-isik" aria-pressed="false" class="filter-chip rounded-full border border-outline-variant bg-surface-container px-4 py-2 font-label text-label-md text-on-surface-variant transition-colors duration-state-change hover:border-primary hover:text-primary">Az ışık</button>
+          </div>
+        </div>
+
+        <!-- Plant cards are loaded from Supabase (plants table) -->
+        <div id="plant-grid" aria-live="polite" class="grid grid-cols-1 gap-gutter-lg md:grid-cols-2 lg:grid-cols-3 items-stretch">
+          <!-- Loading skeletons -->
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton-card" aria-hidden="true"></div>
+        </div>
+        <noscript>
+          <p class="mt-6 rounded-md bg-terracotta-soft px-4 py-3 font-body text-body-md text-on-terracotta-soft">Koleksiyonu görmek için tarayıcında JavaScript'i etkinleştir.</p>
+        </noscript>
+      </section>
+
+      <!-- 5. Quiz Teaser Section -->
+      <section id="bana-uygun-bitki" class="scroll-mt-24 mx-auto max-w-[1280px] px-gutter-lg py-6 lg:px-page-margin">
+        <div id="bakim" class="scroll-mt-24 rounded-lg bg-soft-sage p-gutter-lg md:p-12 lg:p-14">
+          <div class="grid grid-cols-1 items-center gap-gutter-xl lg:grid-cols-12">
+            <!-- Left -->
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-soft-sage text-balance">
+                Hangi bitki sana uygun?
+              </h2>
+              <p class="font-body text-body-lg text-on-soft-sage/90 max-w-prose text-pretty">
+                3 soruda evinin ışığına ve alışkanlıklarına uygun bitkiyi bulalım.
+              </p>
+              <div class="pt-2">
+                <button id="start-quiz-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">eco</span>
+                  <span class="font-label text-label-lg">Testi Başlat</span>
+                </button>
+              </div>
+              <p id="quiz-feedback" hidden class="rounded-md bg-surface-container px-4 py-3 font-body text-body-sm text-primary shadow-sm"></p>
+            </div>
+
+            <!-- Right: 3 Small Steps -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <div class="rounded-md bg-surface-container p-gutter-lg shadow-sm">
+                <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-terracotta-soft text-on-terracotta-soft">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">wb_sunny</span>
+                </div>
+                <h3 class="font-title text-title-md text-primary mb-1">Işık</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance">Penceren gün boyu ne kadar güneş alıyor?</p>
+              </div>
+
+              <div class="rounded-md bg-surface-container p-gutter-lg shadow-sm">
+                <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-soft-sage text-on-soft-sage">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">water_drop</span>
+                </div>
+                <h3 class="font-title text-title-md text-primary mb-1">Sulama</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance">Haftada kaç kez ilgilenmek sana uyar?</p>
+              </div>
+
+              <div class="rounded-md bg-surface-container p-gutter-lg shadow-sm">
+                <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-terracotta-soft text-on-terracotta-soft">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pets</span>
+                </div>
+                <h3 class="font-title text-title-md text-primary mb-1">Evcil dostu</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-balance">Evde meraklı patili bir dostun var mı?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Adoption Form Section -->
+      <section id="sahiplen" class="scroll-mt-24 mx-auto max-w-[1280px] px-gutter-lg py-16 lg:px-page-margin lg:py-section">
+        <div class="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12 lg:gap-14">
+          <!-- Left Intro -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md lg:pt-4">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Bu bitkiyi sahiplen
+            </h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Seçtiğin bitkiyi toprağıyla, nefes alan saksısıyla ve anlaşılır bakım kartıyla özenle hazırlıyoruz. Formu doldur, evine en uygun günü birlikte planlayalım.
+            </p>
+          </div>
+
+          <!-- Right Form Card -->
+          <div class="lg:col-span-7">
+            <form id="adoption-form" class="rounded-lg border border-outline-variant bg-surface-container p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-md" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-primary">Ad Soyad</span>
+                  <input type="text" name="fullName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Örn. Deniz Yılmaz" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-primary">E-posta</span>
+                  <input type="email" name="email" required inputmode="email" autocomplete="email" placeholder="ornek@eposta.com" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-primary">Şehir</span>
+                  <input type="text" name="city" required minlength="2" maxlength="40" autocomplete="address-level2" placeholder="Örn. İstanbul" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-primary">İlgilendiğin bitki</span>
+                  <select id="plant-select" name="plant" required class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+                    <option value="">Bitkiler yükleniyor…</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-primary">Notun (opsiyonel)</span>
+                <textarea name="note" rows="3" maxlength="1000" placeholder="Evinin ışık durumu veya teslimatla ilgili eklemek istediklerin..." class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+              </label>
+
+              <!-- Honeypot for bots -->
+              <div class="hidden" aria-hidden="true">
+                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+              </div>
+
+              <div class="pt-2 flex flex-col items-start gap-2">
+                <button id="adoption-submit" type="submit" class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-70">
+                  <span class="btn-spinner hidden h-4 w-4 animate-spin rounded-full border-2 border-on-primary/40 border-t-on-primary" aria-hidden="true"></span>
+                  <span class="btn-label font-label text-label-lg">Talebi Gönder</span>
+                </button>
+                <p class="font-body text-body-sm text-on-surface-variant">24 saat içinde dönüş yapıyoruz.</p>
+              </div>
+
+              <div id="form-error" hidden role="alert" class="rounded-md bg-terracotta-soft px-4 py-3 font-body text-body-md text-on-terracotta-soft"></div>
+              <div id="form-success" hidden role="status" class="rounded-md bg-soft-sage px-4 py-3 font-body text-body-md text-on-soft-sage">
+                Talebin bize ulaştı! En kısa sürede e-posta adresin üzerinden seninle iletişime geçeceğiz.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Reviews Section -->
+      <section id="yorumlar" class="scroll-mt-24 mx-auto max-w-[1280px] px-gutter-lg pb-16 lg:px-page-margin lg:pb-section">
+        <div class="mb-10 flex flex-col gap-gutter-md sm:flex-row sm:items-end sm:justify-between">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-primary text-balance">
+              Filiz ailesi ne diyor?
+            </h2>
+            <p id="review-summary" class="font-body text-body-md text-on-surface-variant"></p>
+          </div>
+          <button id="open-review-btn" type="button" class="inline-flex w-fit items-center justify-center gap-2 rounded-full border border-primary/25 bg-surface-container px-5 py-2.5 text-primary transition-colors duration-state-change hover:border-primary hover:bg-soft-sage/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+            <span class="font-label text-label-md">Yorum bırak</span>
+          </button>
+        </div>
+
+        <!-- Reviews are loaded from Supabase (reviews table) -->
+        <div id="review-grid" aria-live="polite" class="grid grid-cols-1 gap-gutter-lg md:grid-cols-3 items-stretch">
+          <div class="skeleton-card h-56" aria-hidden="true"></div>
+          <div class="skeleton-card h-56" aria-hidden="true"></div>
+          <div class="skeleton-card h-56" aria-hidden="true"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="mx-auto max-w-[1280px] px-gutter-lg py-12 lg:px-page-margin">
+        <div class="grid grid-cols-1 gap-gutter-xl md:grid-cols-12 pb-10 border-b border-outline-variant">
+          <div class="md:col-span-5 flex flex-col gap-3">
+            <a href="#top" class="inline-flex items-center gap-2.5 text-primary w-fit" aria-label="Filiz ana sayfa">
+              <svg class="h-8 w-8 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="16" cy="16" r="15" class="fill-soft-sage"></circle>
+                <path d="M16 24V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+                <path d="M16 16C16 11.5 19.5 8.5 23.5 9C23.5 13 20.5 16 16 16Z" fill="currentColor"></path>
+                <path d="M16 18C16 14 12.5 11.5 8.5 12C8.5 15.5 11.5 18 16 18Z" class="fill-terracotta"></path>
+              </svg>
+              <span class="font-headline text-headline-sm text-primary">Filiz</span>
+            </a>
+            <p class="font-body text-body-md text-on-surface-variant max-w-xs">
+              Yeni başlayanlar için yeşil bir başlangıç.
+            </p>
+          </div>
+
+          <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-gutter-lg">
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-label text-label-md text-primary">Keşfet</h3>
+              <a href="#bitkiler" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Bitkiler</a>
+              <a href="#bana-uygun-bitki" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Bana Uygun Bitki</a>
+              <a href="#yorumlar" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Yorumlar</a>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-label text-label-md text-primary">Yardım</h3>
+              <a href="#bakim" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Bakım Rehberi</a>
+              <a href="#sahiplen" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Kargo ve Paketleme</a>
+              <a href="#bitkiler" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">Evcil Dostu Bitkiler</a>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <h3 class="font-label text-label-md text-primary">İletişim</h3>
+              <a href="mailto:merhaba@filiz.co" class="font-body text-body-sm text-on-surface-variant hover:text-primary transition-colors">merhaba@filiz.co</a>
+              <span class="font-body text-body-sm text-on-surface-variant">Moda, Kadıköy / İstanbul</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <p class="font-body text-body-sm text-on-surface-variant">
+            © 2026 Filiz. Sevgiyle büyütüldü.
+          </p>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-primary/50" aria-hidden="true"></span>
+              Supabase ile canlı veritabanı
+            </span>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Plant detail dialog -->
+  <dialog id="plant-modal" aria-labelledby="plant-modal-title" class="w-[min(92vw,780px)] max-h-[90vh] overflow-y-auto rounded-lg border border-outline-variant bg-surface-container p-0 text-on-surface shadow-xl backdrop:bg-on-surface/45">
+    <div id="plant-modal-body"></div>
+  </dialog>
+
+  <!-- Quiz dialog -->
+  <dialog id="quiz-modal" aria-labelledby="quiz-modal-title" class="w-[min(92vw,620px)] max-h-[90vh] overflow-y-auto rounded-lg border border-outline-variant bg-surface-container p-0 text-on-surface shadow-xl backdrop:bg-on-surface/45">
+    <div id="quiz-modal-body"></div>
+  </dialog>
+
+  <!-- Review dialog -->
+  <dialog id="review-modal" aria-labelledby="review-modal-title" class="w-[min(92vw,560px)] max-h-[90vh] overflow-y-auto rounded-lg border border-outline-variant bg-surface-container p-0 text-on-surface shadow-xl backdrop:bg-on-surface/45">
+    <form id="review-form" class="flex flex-col gap-gutter-md p-gutter-lg md:p-gutter-xl" novalidate>
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <h2 id="review-modal-title" class="font-headline text-headline-md text-primary">Deneyimini paylaş</h2>
+          <p class="mt-1 font-body text-body-sm text-on-surface-variant">Diğer yeni bitki sahiplerine ilham ol.</p>
+        </div>
+        <button type="button" data-close-dialog aria-label="Yorum penceresini kapat" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-outline-variant text-on-surface-variant transition-colors hover:bg-surface-container-low hover:text-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-primary">Adın</span>
+          <input type="text" name="author_name" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="Örn. Zeynep" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+        </label>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-primary">Şehir</span>
+          <input type="text" name="city" required minlength="2" maxlength="40" autocomplete="address-level2" placeholder="Örn. İstanbul" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-primary">Puanın</span>
+        <div id="rating-stars" class="flex items-center gap-1" role="radiogroup" aria-label="Puanın">
+          <button type="button" data-rating="1" role="radio" aria-checked="false" aria-label="1 yıldız" class="rating-star inline-flex h-10 w-10 items-center justify-center rounded-full text-outline transition-colors hover:bg-terracotta-soft hover:text-terracotta">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-rating="2" role="radio" aria-checked="false" aria-label="2 yıldız" class="rating-star inline-flex h-10 w-10 items-center justify-center rounded-full text-outline transition-colors hover:bg-terracotta-soft hover:text-terracotta">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-rating="3" role="radio" aria-checked="false" aria-label="3 yıldız" class="rating-star inline-flex h-10 w-10 items-center justify-center rounded-full text-outline transition-colors hover:bg-terracotta-soft hover:text-terracotta">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-rating="4" role="radio" aria-checked="false" aria-label="4 yıldız" class="rating-star inline-flex h-10 w-10 items-center justify-center rounded-full text-outline transition-colors hover:bg-terracotta-soft hover:text-terracotta">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">star</span>
+          </button>
+          <button type="button" data-rating="5" role="radio" aria-checked="true" aria-label="5 yıldız" class="rating-star inline-flex h-10 w-10 items-center justify-center rounded-full text-terracotta transition-colors hover:bg-terracotta-soft">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">star</span>
+          </button>
+          <input type="hidden" name="rating" value="5">
+        </div>
+      </div>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-primary">Hangi bitkiyi sahiplendin? (opsiyonel)</span>
+        <select id="review-plant-select" name="plant_id" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20">
+          <option value="">Belirtmek istemiyorum</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-primary">Yorumun</span>
+        <textarea name="body" required minlength="10" maxlength="600" rows="4" placeholder="Bitkin nasıl geldi, bakımı nasıl gidiyor?" class="w-full rounded border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 transition-colors duration-state-change focus:border-primary focus:bg-surface-container focus:outline-none focus:ring-2 focus:ring-primary/20"></textarea>
+      </label>
+
+      <div id="review-error" hidden role="alert" class="rounded-md bg-terracotta-soft px-4 py-3 font-body text-body-sm text-on-terracotta-soft"></div>
+
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pt-1">
+        <button type="button" data-close-dialog class="inline-flex items-center justify-center rounded-full border border-outline-variant bg-surface-container px-5 py-3 font-label text-label-md text-primary transition-colors hover:bg-surface-container-low">Vazgeç</button>
+        <button id="review-submit" type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 font-label text-label-md text-on-primary shadow-sm transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70">
+          <span class="btn-spinner hidden h-4 w-4 animate-spin rounded-full border-2 border-on-primary/40 border-t-on-primary" aria-hidden="true"></span>
+          <span class="btn-label">Yorumu Gönder</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast region -->
+  <div id="toast-region" class="pointer-events-none fixed bottom-4 right-4 z-[100] flex w-[min(92vw,360px)] flex-col gap-2" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
